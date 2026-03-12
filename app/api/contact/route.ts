@@ -68,7 +68,7 @@ export async function POST(req: NextRequest) {
         }
 
         const result = await sendEmail({
-            from: { email: FROM_EMAIL, name: FROM_NAME },
+            from: { email: FROM_EMAIL || "hello@yourdomain.com", name: FROM_NAME || "Your Name" },
             recipients: [{ email: data.email, name: data.name }],
             subject: SUBJECT,
             html_content: buildHtmlEmail(data.name, data.message),
